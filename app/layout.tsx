@@ -1,6 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Space_Grotesk, DM_Sans } from "next/font/google"
+import { MainNav } from "@/components/ui/nav-menu"
 import "./globals.css"
 
 const spaceGrotesk = Space_Grotesk({
@@ -28,7 +29,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${dmSans.variable} antialiased`}>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <header className="border-b">
+          <div className="container mx-auto px-4 py-4">
+            <MainNav />
+          </div>
+        </header>
+        <main>{children}</main>
+      </body>
     </html>
   )
 }
